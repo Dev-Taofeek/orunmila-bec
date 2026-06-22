@@ -11,12 +11,8 @@
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     APP SHELL
-═══════════════════════════════════════════ -->
 <div class="app">
 
-  <!-- TOPBAR -->
   <header class="topbar" role="banner">
     <div class="topbar-logo">
       <div class="topbar-logo-mark" aria-hidden="true">
@@ -55,7 +51,6 @@
     </div>
   </header>
 
-  <!-- SIDEBAR -->
   <nav class="sidebar" aria-label="Mailbox navigation">
     <div class="sidebar-section">
       <div class="sidebar-label" aria-hidden="true">Mailbox</div>
@@ -104,10 +99,8 @@
     </div>
   </nav>
 
-  <!-- MAIN PANE -->
   <main class="main" id="main-content" role="main">
 
-    <!-- RISK BANNER -->
     <div id="risk-banner" role="alert" aria-live="assertive" aria-label="Email risk assessment" aria-atomic="true">
       <div class="banner-bar" id="banner-bar">
         <div class="banner-accent" aria-hidden="true"></div>
@@ -147,7 +140,6 @@
       </div>
     </div>
 
-    <!-- EMAIL VIEW -->
     <div class="email-pane" tabindex="0" aria-label="Email message">
 
       <div class="email-header">
@@ -184,7 +176,6 @@
           <p>Regards,<br>PayPal Security Team<br><em>PayPal Holdings, Inc. · 2211 North First Street · San Jose, CA 95131</em></p>
         </div>
 
-        <!-- QUARANTINE OVERLAY -->
         <div class="quarantine-overlay" id="quarantine-overlay"
              role="alertdialog" aria-modal="true"
              aria-labelledby="q-heading" aria-describedby="q-body">
@@ -206,14 +197,11 @@
         </div>
       </div>
 
-    </div><!-- /email-pane -->
+    </div>
   </main>
-</div><!-- /app -->
+</div>
 
 
-<!-- ═══════════════════════════════════════════
-     DIVINATION MODAL
-═══════════════════════════════════════════ -->
 <div class="modal-backdrop" id="div-backdrop" role="presentation">
   <div class="modal" id="div-modal" role="dialog"
        aria-modal="true" aria-labelledby="div-title"
@@ -234,13 +222,11 @@
       </button>
     </div>
 
-    <!-- Loading state -->
     <div class="div-loading" id="div-loading" aria-live="polite" aria-label="Analysing email, please wait">
       <div class="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></div>
       <span class="loader-text">Analysing email…</span>
     </div>
 
-    <!-- Results — scrollable via .modal-body -->
     <div class="div-content hidden" id="div-content">
       <div class="modal-body">
 
@@ -300,9 +286,6 @@
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     UPGRADE MODAL
-═══════════════════════════════════════════ -->
 <div class="modal-backdrop" id="upg-backdrop" role="presentation">
   <div class="modal" id="upg-modal" role="dialog"
        aria-modal="true" aria-labelledby="upg-title">
@@ -369,49 +352,86 @@
 </div>
 
 
-<!-- TOAST -->
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 
-<!-- SIMULATOR -->
 <aside class="sim-panel" id="sim-panel" aria-label="Prototype simulator">
   <div class="sim-header" id="sim-header"
        role="button" tabindex="0"
        aria-expanded="true" aria-controls="sim-body">
+
     <span class="sim-header-title" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
       Simulator
     </span>
+
     <span class="sim-toggle-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
     </span>
   </div>
+
   <div class="sim-body" id="sim-body">
+
     <div class="sim-field">
-      <label for="ctrl-risk">Risk level</label>
-      <select id="ctrl-risk">
-        <option value="safe">Safe — score 8</option>
-        <option value="caution">Caution — score 42</option>
-        <option value="suspicious">Suspicious — score 72</option>
-        <option value="high" selected>High — score 87</option>
-      </select>
+      <label>Risk Level</label>
+
+      <div class="custom-select" data-select>
+        <button type="button" class="select-trigger">
+          <span class="selected-value">🔴 High Risk</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polyline points="6 9 12 15 18 9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="select-menu">
+          <div class="select-option" data-value="safe">🟢 Safe</div>
+          <div class="select-option" data-value="caution">🟡 Caution</div>
+          <div class="select-option" data-value="suspicious">🟠 Suspicious</div>
+          <div class="select-option active" data-value="high">🔴 High Risk</div>
+        </div>
+
+        <input type="hidden" id="ctrl-risk" value="high">
+      </div>
     </div>
+
     <div class="sim-field">
-      <label for="ctrl-tier">User tier</label>
-      <select id="ctrl-tier">
-        <option value="basic">Basic</option>
-        <option value="pro">Pro</option>
-        <option value="oracle" selected>Oracle</option>
-      </select>
+      <label>User tier</label>
+
+      <div class="custom-select" data-select>
+        <button type="button" class="select-trigger">
+          <span class="selected-value">Oracle</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polyline points="6 9 12 15 18 9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="select-menu">
+          <div class="select-option" data-value="basic">Basic</div>
+          <div class="select-option" data-value="pro">Pro</div>
+          <div class="select-option active" data-value="oracle">Oracle</div>
+        </div>
+
+        <input type="hidden" id="ctrl-tier" value="oracle">
+      </div>
     </div>
+
     <button class="btn-apply" id="btn-apply">Apply</button>
   </div>
 </aside>
 
 
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT
-═══════════════════════════════════════════ -->
 <script type="module" src="index.js"></script>
 </body>
 </html>
