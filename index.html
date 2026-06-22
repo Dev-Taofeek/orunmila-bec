@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Orunmila BEC Shield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════ -->
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar" role="banner">
+    <div class="topbar-logo">
+      <div class="topbar-logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 6v5c0 5.25 3.4 10.15 8 11.35C16.6 21.15 20 16.25 20 11V6l-8-4z"/></svg>
+      </div>
+      <span>Orunmila Shield</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-search" role="search" aria-label="Search mail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Search mail
+    </div>
+
+    <div class="topbar-actions" role="toolbar" aria-label="Application actions">
+      <button class="theme-toggle topbar-btn" id="theme-btn" aria-label="Switch to dark mode" title="Toggle light / dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+
+      <button class="topbar-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </button>
+
+      <button class="topbar-btn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+
+      <div class="avatar" aria-label="Account: AO" role="button" tabindex="0">AO</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" aria-label="Mailbox navigation">
+    <div class="sidebar-section">
+      <div class="sidebar-label" aria-hidden="true">Mailbox</div>
+      <div class="sidebar-item active" tabindex="0" role="link" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14v2.92z"/></svg>
+        Inbox
+        <span class="sidebar-count" aria-label="3 unread">3</span>
+      </div>
+      <div class="sidebar-item" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Starred
+        <span class="sidebar-count neutral" aria-label="4 starred">4</span>
+      </div>
+      <div class="sidebar-item" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        Sent
+        <span class="sidebar-count neutral" aria-label="12 sent">12</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider" role="separator"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label" aria-hidden="true">Shield</div>
+      <div class="sidebar-item" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Quarantined
+        <span class="sidebar-count" aria-label="1 quarantined">1</span>
+      </div>
+      <div class="sidebar-item" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Threat log
+        <span class="sidebar-count neutral" aria-label="28 threats logged">28</span>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-shield-status" role="status" aria-label="Shield status: active. 47 emails scanned today, 3 threats blocked.">
+        <div class="shield-status-row">
+          <div class="shield-dot" aria-hidden="true"></div>
+          <strong>Shield active</strong>
+        </div>
+        <div class="shield-stat"><span>Scanned today</span><span>47</span></div>
+        <div class="shield-stat"><span>Threats blocked</span><span>3</span></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN PANE -->
+  <main class="main" id="main-content" role="main">
+
+    <!-- RISK BANNER -->
+    <div id="risk-banner" role="alert" aria-live="assertive" aria-label="Email risk assessment" aria-atomic="true">
+      <div class="banner-bar" id="banner-bar">
+        <div class="banner-accent" aria-hidden="true"></div>
+        <div class="banner-body">
+
+          <div class="banner-chip">
+            <span class="risk-label" id="banner-label">HIGH</span>
+            <span class="risk-score" id="banner-score" aria-label="Risk score: 87">87</span>
+          </div>
+
+          <div class="banner-sep" aria-hidden="true"></div>
+
+          <div class="banner-desc">
+            <div class="banner-desc-title" id="banner-title">Potential domain spoofing detected</div>
+            <div class="banner-desc-sub" id="banner-sub">finance@paypa1-secure.com · Scanned just now</div>
+          </div>
+
+        </div>
+
+        <div class="banner-actions" role="group" aria-label="Shield actions">
+          <button class="btn-primary btn-divination" id="btn-div"
+                  aria-haspopup="dialog" aria-controls="div-modal"
+                  style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+            Run Divination
+          </button>
+          <button class="btn-primary btn-upgrade" id="btn-upg"
+                  aria-haspopup="dialog" aria-controls="upg-modal"
+                  style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            Upgrade
+          </button>
+          <button class="btn-dismiss" id="btn-dismiss" aria-label="Dismiss risk banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMAIL VIEW -->
+    <div class="email-pane" tabindex="0" aria-label="Email message">
+
+      <div class="email-header">
+        <h1 class="email-subject-line" id="email-subject">Urgent: Verify your PayPal account — Action required within 24 hrs</h1>
+        <div class="email-meta" role="group" aria-label="Email metadata">
+          <div class="email-meta-row">
+            <span class="email-meta-key" id="meta-from-label">From</span>
+            <span class="email-meta-val" aria-labelledby="meta-from-label">
+              <strong id="email-from">finance@paypa1-secure.com</strong>
+              <span class="email-meta-tag" aria-label="Sender flagged as suspicious">Flagged</span>
+            </span>
+          </div>
+          <div class="email-meta-row">
+            <span class="email-meta-key" id="meta-to-label">To</span>
+            <span class="email-meta-val" aria-labelledby="meta-to-label">you@yourdomain.com</span>
+          </div>
+          <div class="email-meta-row">
+            <span class="email-meta-key" id="meta-date-label">Date</span>
+            <span class="email-meta-val" aria-labelledby="meta-date-label">
+              <time datetime="2026-06-22T09:14">Mon, 22 Jun 2026, 09:14 AM</time>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="email-body-area">
+        <div class="email-body" id="email-body">
+          <p>Dear Valued Customer,</p>
+          <p>We have detected unusual activity on your <strong>PayPal</strong> account. To protect your funds and prevent unauthorized access, your account has been temporarily limited.</p>
+          <p>To restore full access, please verify your identity by clicking the link below within the next <strong>24 hours</strong>. Failure to comply may result in permanent account suspension.</p>
+          <p><a href="#" onclick="return false" aria-label="Suspicious link — do not click. URL: http://paypa1-secure.com/verify">Verify your account → http://paypa1-secure.com/verify?token=xK9mQ…</a></p>
+          <p>If you did not initiate this request, contact our security team at <a href="#" onclick="return false" aria-label="Suspicious reply-to address">security@paypa1-secure.com</a></p>
+          <p>Thank you for your prompt attention.</p>
+          <p>Regards,<br>PayPal Security Team<br><em>PayPal Holdings, Inc. · 2211 North First Street · San Jose, CA 95131</em></p>
+        </div>
+
+        <!-- QUARANTINE OVERLAY -->
+        <div class="quarantine-overlay" id="quarantine-overlay"
+             role="alertdialog" aria-modal="true"
+             aria-labelledby="q-heading" aria-describedby="q-body">
+          <div class="quarantine-card">
+            <div class="quarantine-icon-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+            <div class="quarantine-heading" id="q-heading">Email quarantined</div>
+            <div class="quarantine-domain" id="q-domain">paypa1-secure.com</div>
+            <p class="quarantine-body" id="q-body">
+              This domain is flagged as a known phishing source. Content is hidden to protect you from embedded threats.
+            </p>
+            <button class="btn-override" id="btn-override"
+                    aria-label="Override quarantine and reveal email content — proceed with caution">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Override — reveal content
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /email-pane -->
+  </main>
+</div><!-- /app -->
+
+
+<!-- ═══════════════════════════════════════════
+     DIVINATION MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-backdrop" id="div-backdrop" role="presentation">
+  <div class="modal" id="div-modal" role="dialog"
+       aria-modal="true" aria-labelledby="div-title"
+       aria-describedby="div-subtitle">
+
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-icon" style="background:var(--surface-2);border:1px solid var(--border)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <div>
+          <div class="modal-title" id="div-title">Divination report</div>
+          <div class="modal-subtitle" id="div-subtitle">Oracle · AI-powered analysis</div>
+        </div>
+      </div>
+      <button class="modal-close" id="div-close" aria-label="Close divination report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="div-loading" id="div-loading" aria-live="polite" aria-label="Analysing email, please wait">
+      <div class="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></div>
+      <span class="loader-text">Analysing email…</span>
+    </div>
+
+    <!-- Results — scrollable via .modal-body -->
+    <div class="div-content hidden" id="div-content">
+      <div class="modal-body">
+
+        <div class="threat-tags" role="list" aria-label="Detected threat signals">
+          <span class="ttag ttag-high" role="listitem">Domain spoof</span>
+          <span class="ttag ttag-high" role="listitem">Urgency manipulation</span>
+          <span class="ttag ttag-med"  role="listitem">Suspicious link</span>
+          <span class="ttag ttag-med"  role="listitem">Impersonation</span>
+          <span class="ttag ttag-low"  role="listitem">SPF fail</span>
+        </div>
+
+        <div class="wisdom" aria-label="AI analysis summary">
+          <p>The sender domain <em>paypa1-secure.com</em> is a typosquat of paypal.com — the letter 'l' has been replaced with the digit '1'. This is a common domain-spoofing technique designed to deceive at a glance.</p>
+          <p>The email uses <em>manufactured urgency</em> ("24 hours", "permanent suspension") to pressure you into acting before thinking. No legitimate payment provider initiates verification this way.</p>
+          <p>The embedded link routes through an external redirect chain unrelated to PayPal's authenticated domains. <em>Do not click any links in this message.</em></p>
+        </div>
+
+        <div class="analysis-grid" role="table" aria-label="Technical header analysis">
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">SPF</div>
+            <div class="analysis-val v-danger" role="cell">FAIL</div>
+          </div>
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">DKIM</div>
+            <div class="analysis-val v-danger" role="cell">MISSING</div>
+          </div>
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">DMARC</div>
+            <div class="analysis-val v-danger" role="cell">FAIL</div>
+          </div>
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">Domain age</div>
+            <div class="analysis-val v-warn" role="cell">3 days</div>
+          </div>
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">Reputation</div>
+            <div class="analysis-val v-danger" role="cell">0 / 100</div>
+          </div>
+          <div class="analysis-cell" role="row">
+            <div class="analysis-key" role="rowheader">Link safety</div>
+            <div class="analysis-val v-danger" role="cell">MALICIOUS</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span class="div-footer-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>AI analysis — verify independently</span>
+        </span>
+        <button class="btn-ghost" id="div-close-2">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     UPGRADE MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-backdrop" id="upg-backdrop" role="presentation">
+  <div class="modal" id="upg-modal" role="dialog"
+       aria-modal="true" aria-labelledby="upg-title">
+
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-icon" style="background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div>
+          <div class="modal-title" id="upg-title">Upgrade to Mail Plus</div>
+        </div>
+      </div>
+      <button class="modal-close" id="upg-close" aria-label="Close upgrade prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="upg-hero">
+      <div class="upg-badge" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Pro feature
+      </div>
+      <h2>Unlock AI threat analysis</h2>
+      <p>Get Orunmila's full divination on every email — in 100+ languages, with real-time domain intelligence.</p>
+    </div>
+
+    <div class="upg-features" aria-label="Mail Plus features">
+      <div class="upg-feature">
+        <div class="upg-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <div class="upg-feature-text">
+          <strong>Divination on every email</strong>
+          <span>AI summaries explaining exactly what makes an email suspicious</span>
+        </div>
+      </div>
+      <div class="upg-feature">
+        <div class="upg-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="upg-feature-text">
+          <strong>100+ language detection</strong>
+          <span>Phishing caught in any language or writing system</span>
+        </div>
+      </div>
+      <div class="upg-feature">
+        <div class="upg-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="upg-feature-text">
+          <strong>Live domain intelligence</strong>
+          <span>50 million+ flagged domains updated in real time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="upg-footer">
+      <button class="btn-cta" id="upg-cta">Get Mail Plus</button>
+      <button class="btn-text" id="upg-later">Maybe later</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+<!-- SIMULATOR -->
+<aside class="sim-panel" id="sim-panel" aria-label="Prototype simulator">
+  <div class="sim-header" id="sim-header"
+       role="button" tabindex="0"
+       aria-expanded="true" aria-controls="sim-body">
+    <span class="sim-header-title" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Simulator
+    </span>
+    <span class="sim-toggle-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </span>
+  </div>
+  <div class="sim-body" id="sim-body">
+    <div class="sim-field">
+      <label for="ctrl-risk">Risk level</label>
+      <select id="ctrl-risk">
+        <option value="safe">Safe — score 8</option>
+        <option value="caution">Caution — score 42</option>
+        <option value="suspicious">Suspicious — score 72</option>
+        <option value="high" selected>High — score 87</option>
+      </select>
+    </div>
+    <div class="sim-field">
+      <label for="ctrl-tier">User tier</label>
+      <select id="ctrl-tier">
+        <option value="basic">Basic</option>
+        <option value="pro">Pro</option>
+        <option value="oracle" selected>Oracle</option>
+      </select>
+    </div>
+    <button class="btn-apply" id="btn-apply">Apply</button>
+  </div>
+</aside>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script type="module" src="index.js"></script>
+</body>
+</html>
